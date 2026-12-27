@@ -22,6 +22,7 @@ from urllib.parse import urlparse
 from .platform import Platform
 from .security import TpmFile, Keychain, KeychainSqlite3
 from .transport.face import Face
+from .transport.ethernet_face import EthernetFace
 from .transport.stream_face import UnixFace, TcpFace
 from .transport.udp_face import UdpFace
 from .transport.prefix_registerer import PrefixRegisterer
@@ -114,6 +115,8 @@ def default_face(face: str) -> Face:
     scheme = url.scheme
     if scheme == 'unix':
         return UnixFace(url.path)
+    if scheme == 'ether':
+        return EthernetFace(url.netloc, url.path.removeprefix('/'))
     host, port = url.hostname, url.port
     if not port:
         port = 6363
